@@ -1,0 +1,12 @@
+{
+    "crochet": {
+        "display_name": "Crochet",
+        "description": "Create cute decorative pieces.",
+        "rarity": "SR"
+    },
+    "cooking": {
+        "display_name": "Cooking",
+        "description": "Prepare delicious meals.",
+        "rarity": "SR"
+    }
+}

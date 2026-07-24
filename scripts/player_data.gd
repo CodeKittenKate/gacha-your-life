@@ -11,3 +11,16 @@ var stats = {
 }
 
 var skills = {}
+
+func add_skill(skill: Skill) -> void:
+    if skills.has(skill.id):
+        # Player already owns this skill
+        skills.get(skill.id).add_experience(10) # example amount for duplicate pulls
+    else:
+        # First time obtaining this skill
+        var player_skill = PlayerSkill.new()
+        player_skill.skill = skill
+        skills[skill.id] = player_skill
+
+func get_skill(id: String) -> PlayerSkill:
+    return skills.get(id)
