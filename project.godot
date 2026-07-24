@@ -11,8 +11,13 @@ config_version=5
 [application]
 
 config/name="GachaYourLife"
+run/main_scene="uid://d2jceixuuixfb"
 config/features=PackedStringArray("4.7", "Mobile")
 config/icon="res://icon.svg"
+
+[autoload]
+
+GameData="*uid://b7wl7vunj57y3"
 
 [display]
 
