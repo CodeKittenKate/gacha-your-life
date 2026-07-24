@@ -28,6 +28,11 @@ func load_data_from_json(json_path: String) -> Dictionary:
     return json_data
 
 
-func get_rewards_by_rarity(rarity: Enums.Rarity):
-    #implement
-    pass
+func get_rewards_by_rarity(rarity: Enums.Rarity) -> Array:
+    var filtered_rewards: Array = []
+    
+    for reward in reward_list.values():
+        if reward.rarity == rarity:
+            filtered_rewards.append(reward)
+
+    return filtered_rewards

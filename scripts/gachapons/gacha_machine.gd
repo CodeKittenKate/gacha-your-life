@@ -23,18 +23,12 @@ func reset_weights() -> void:
 
 func pull_gacha(type: Enums.RewardType, guaranteed_high_tier: bool) -> Reward:
     var pulled_rarity = pull_rarity(guaranteed_high_tier)
-
+    var reward_database = get_database_by_type(type)
+    var available_rewards = reward_database.get_rewards_by_rarity(pulled_rarity)
     var reward = Reward.new()
-    # Logic to determine the reward type and payload
-    # For example, you might randomly select a skill from a predefined list
-    # Here, we'll just create a dummy skill for demonstration purposes
-    var skill = Skill.new()
-    skill.id = "dummy_skill"
-    skill.display_name = "Dummy Skill"
-    skill.rarity = Enums.Rarity.R
-
-    reward.type = Enums.RewardType.SKILL
-    reward.payload["skill"] = skill
+    reward.type = type
+    reward.rarity = pulled_rarity
+    reward.payload = pull_reward(available_rewards)
 
     return reward
 
@@ -64,6 +58,16 @@ func pull_rarity(guaranteed_high_tier: bool) -> Enums.Rarity:
         push_error("Failed to pull a high-tier rarity despite guaranteed_high_tier being true.")
 
     return Enums.Rarity.C
+
+func pull_reward(available_rewards: Array) -> Dictionary:
+    if available_rewards.is_empty():
+        push_error("No available rewards for the pulled rarity.")
+        return {}
+
+    var random_index = randi() % available_rewards.size()
+    var selected_reward = available_rewards[random_index]
+
+    return selected_reward.payload
 
 func get_database_by_type(type: Enums.RewardType):
     return GameData.content_db.get_database(type)
